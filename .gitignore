@@ -1,0 +1,17 @@
+# EasyTier 二进制（由官方发布包提供，不入库）
+easytier-core
+easytier-cli
+easytier-web
+easytier-web-embed
+
+# 更新包与临时文件
+easytier-linux-x86_64-v*.zip
+easytier-linux-x86_64-v*.tar.gz
+*.part
+.update-tmp/
+
+# 运行时数据（含 network_secret，绝对不要提交）
+config/
+backup/
+*.conf
+*.log
