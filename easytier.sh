@@ -12,7 +12,14 @@ set -uo pipefail
 # ==========================================================
 
 # ===== 可调整配置 =====
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# 自身路径推断：常规执行取脚本所在目录；
+# 通过管道执行（curl ... | bash）或进程替换时退化为当前目录。
+_self="${BASH_SOURCE[0]:-}"
+if [[ -z "$_self" || "$_self" == /dev/fd/* || "$_self" == "-" ]]; then
+    SCRIPT_DIR="$(pwd)"
+else
+    SCRIPT_DIR="$(cd "$(dirname "$_self")" && pwd)"
+fi
 APP_DIR="${ET_DIR:-$SCRIPT_DIR}"
 SERVICE="${ET_SERVICE:-easytier@default}"
 GH_REPO="EasyTier/EasyTier"

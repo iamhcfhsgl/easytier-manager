@@ -67,13 +67,13 @@ sudo chmod +x /opt/easytier/easytier.sh
 cd /opt/easytier && sudo ./easytier.sh
 ```
 
-不落盘、直接执行（需要显式指定程序目录）：
+不落盘、直接执行（在程序目录内执行，脚本会把当前目录当作程序目录）：
 
 ```bash
-sudo ET_DIR=/opt/easytier bash <(curl -fsSL https://raw.githubusercontent.com/iamhcfhsgl/easytier-manager/main/easytier.sh)
+cd /opt/easytier && curl -fsSL https://raw.githubusercontent.com/iamhcfhsgl/easytier-manager/main/easytier.sh | sudo bash
 ```
 
-> 免落盘方式下脚本的自身路径是 `/dev/fd/xx`，无法推断程序目录，所以必须传 `ET_DIR`；不加 `ET_DIR` 时请用上面的下载方式。
+> 不要写成 `sudo bash <(curl ...)`。进程替换产生的是 `/dev/fd/63` 这类临时 fd，`sudo` 启动新进程时会关闭继承的 fd，导致 `bash: /dev/fd/63: No such file or directory` 和 `curl: (23) Failed writing body`。用管道 `| sudo bash` 即可。
 
 国内网络访问 raw.githubusercontent.com 较慢时，加一个加速前缀即可：
 
