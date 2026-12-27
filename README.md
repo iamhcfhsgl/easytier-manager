@@ -55,6 +55,38 @@ sudo ET_DIR=/opt/easytier ./easytier.sh
 sudo ET_SERVICE=easytier@myconf ./easytier.sh
 ```
 
+## 一行命令运行（在线执行）
+
+脚本已放在本仓库根目录，可以直接从仓库地址下载执行，不必手动复制内容。
+
+下载到程序目录后运行（推荐）：
+
+```bash
+sudo curl -fsSL https://raw.githubusercontent.com/iamhcfhsgl/easytier-manager/main/easytier.sh -o /opt/easytier/easytier.sh
+sudo chmod +x /opt/easytier/easytier.sh
+cd /opt/easytier && sudo ./easytier.sh
+```
+
+不落盘、直接执行（需要显式指定程序目录）：
+
+```bash
+sudo ET_DIR=/opt/easytier bash <(curl -fsSL https://raw.githubusercontent.com/iamhcfhsgl/easytier-manager/main/easytier.sh)
+```
+
+> 免落盘方式下脚本的自身路径是 `/dev/fd/xx`，无法推断程序目录，所以必须传 `ET_DIR`；不加 `ET_DIR` 时请用上面的下载方式。
+
+国内网络访问 raw.githubusercontent.com 较慢时，加一个加速前缀即可：
+
+```bash
+sudo curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/iamhcfhsgl/easytier-manager/main/easytier.sh -o /opt/easytier/easytier.sh
+```
+
+如果本机还没有 EasyTier 程序，先用官方一键脚本装好，再执行上面的命令：
+
+```bash
+wget -O /tmp/easytier.sh "https://raw.githubusercontent.com/EasyTier/EasyTier/main/script/install.sh" && sudo bash /tmp/easytier.sh install --gh-proxy https://ghfast.top/
+```
+
 ## 更新机制
 
 ### 本地更新
@@ -115,7 +147,6 @@ sudo systemctl start easytier@default
 
 ## 注意
 
-- **`config/default.conf` 含 `network_secret`，不要提交到公开仓库。** 仓库的 `.gitignore` 已排除 `config/`、`backup/`、二进制与更新包。
 - 跨大版本升级时，旧配置中的字段可能已被废弃。例如 2.7.x 移除了 `flags.foreign_network_whitelist`，升级后若服务启动失败并报 `unknown field`，把该行注释掉即可，详见 [官方文档](https://easytier.cn/)。
 - 脚本只做文件替换与服务控制，不修改配置内容。
 
